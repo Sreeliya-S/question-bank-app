@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum QuestionType {
+  MCQ
+  Descriptive
+}
+
+enum BloomLevel {
+  Remember
+  Understand
+  Apply
+  Analyze
+  Evaluate
+  Create
+}
+
+enum Difficulty {
+  Easy
+  Medium
+  Hard
+}
+
+model QuestionDraft {
+  id              String    @id @default(cuid())
+  subject         String
+  topic           String
+  syllabus        String?
+  type            QuestionType
+  marks           Int?
+  bloom           BloomLevel
+  difficulty      Difficulty
+  answersRequired Boolean
+  options         Json?
+  answer          String?
+  tags            Json?
+  questionText    String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Question {
+  id              String    @id @default(cuid())
+  subject         String
+  topic           String
+  syllabus        String?
+  type            QuestionType
+  marks           Int?
+  bloom           BloomLevel
+  difficulty      Difficulty
+  answersRequired Boolean
+  options         Json?
+  answer          String?
+  tags            Json?
+  questionText    String
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model PaperTemplate {
+  id          String         @id @default(cuid())
+  title       String
+  description String?
+  sections    PaperSection[]
+  variants    PaperVariant[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model PaperSection {
+  id             String        @id @default(cuid())
+  template       PaperTemplate @relation(fields: [templateId], references: [id])
+  templateId     String
+  header         String
+  answerAny      Int
+  totalQuestions Int
+  marksPerQuestion Int
+  criteria       Json?
+}
+
+model PaperVariant {
+  id            String         @id @default(cuid())
+  template      PaperTemplate  @relation(fields: [templateId], references: [id])
+  templateId    String
+  variantNumber Int
+  questionIds   Json
+  createdAt     DateTime       @default(now())
+}

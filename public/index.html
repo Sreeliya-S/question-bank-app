@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Question Bank UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Question Bank Manager</h1>
+      <p>Generate, review, and publish question drafts. Create paper templates and generate variants.</p>
+    </header>
+
+    <nav>
+      <button id="tab-generate" class="active">Generate & Review</button>
+      <button id="tab-papers">Paper Templates</button>
+    </nav>
+
+    <section id="generate-section" class="tab-section active">
+      <div class="panel">
+        <h2>Generate Questions</h2>
+        <form id="generate-form">
+          <label>Subject<input type="text" name="subject" required /></label>
+          <label>Topic<input type="text" name="topic" required /></label>
+          <label>Syllabus<textarea name="syllabus"></textarea></label>
+          <label>Question Type
+            <select name="type">
+              <option value="MCQ">MCQ</option>
+              <option value="Descriptive">Descriptive</option>
+            </select>
+          </label>
+          <label>Marks<input type="number" name="marks" min="0" /></label>
+          <label>Bloom Level
+            <select name="bloom">
+              <option value="Remember">Remember</option>
+              <option value="Understand">Understand</option>
+              <option value="Apply">Apply</option>
+              <option value="Analyze">Analyze</option>
+              <option value="Evaluate">Evaluate</option>
+              <option value="Create">Create</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select name="difficulty">
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </label>
+          <label>Answers Required
+            <input type="checkbox" name="answersRequired" />
+          </label>
+          <label>Count<input type="number" name="count" value="3" min="1" max="10" required /></label>
+          <label>Tags (comma-separated)<input type="text" name="tags" /></label>
+          <button type="submit">Generate Questions</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Staging Area</h2>
+        <table id="staging-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Topic</th>
+              <th>Question</th>
+              <th>Type</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="papers-section" class="tab-section">
+      <div class="panel">
+        <h2>Create Paper Template</h2>
+        <form id="template-form">
+          <label>Title<input type="text" name="title" required /></label>
+          <label>Description<textarea name="description"></textarea></label>
+          <div id="sections-container"></div>
+          <button type="button" id="add-section">Add Section</button>
+          <button type="submit">Save Template</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2>Existing Templates</h2>
+        <div id="templates-list"></div>
+      </div>
+    </section>
+
+    <div id="status" class="status"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
